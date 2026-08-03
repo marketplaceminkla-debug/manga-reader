@@ -3,6 +3,7 @@ import Image from "next/image";
 import { createClient } from "@/lib/supabase/server";
 import type { Manga } from "@/lib/supabase/types";
 import DeleteMangaButton from "@/components/DeleteMangaButton";
+import DeleteAllMangaButton from "@/components/DeleteAllMangaButton";
 
 export const revalidate = 0;
 
@@ -18,17 +19,20 @@ export default async function AdminDashboard() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <h1 className="font-display text-2xl tracking-wide">DAFTAR MANGA</h1>
-        <Link
-          href="/admin/manga/new"
-          className="px-4 py-2 text-xs font-mono font-bold uppercase rounded-xl transition-all duration-200 focus-ring hover:opacity-90"
-          style={{
-            background: "linear-gradient(135deg, #7C3AED, #6D28D9)",
-            color: "#F8FAFC",
-            boxShadow: "0 2px 8px rgba(124,58,237,0.3)",
-          }}
-        >
-          + Tambah Manga
-        </Link>
+        <div className="flex items-center gap-2">
+          <DeleteAllMangaButton count={manga?.length ?? 0} />
+          <Link
+            href="/admin/manga/new"
+            className="px-4 py-2 text-xs font-mono font-bold uppercase rounded-xl transition-all duration-200 focus-ring hover:opacity-90"
+            style={{
+              background: "linear-gradient(135deg, #7C3AED, #6D28D9)",
+              color: "#F8FAFC",
+              boxShadow: "0 2px 8px rgba(124,58,237,0.3)",
+            }}
+          >
+            + Tambah Manga
+          </Link>
+        </div>
       </div>
 
       {(!manga || manga.length === 0) && (
